@@ -8,9 +8,98 @@
 @media(max-width:820px){body{padding:0 12px 12px}header{padding:16px 3px 12px;display:block}.brand{gap:10px}.brand svg{width:36px;height:36px}.brand span{font-size:13px}h1{font-size:1.35rem;margin:0}.stats{margin-top:9px;font-size:14px;gap:4px;justify-content:center}.stats b{font-size:17px}.stats em{margin:0 7px;height:13px}main{display:flex;height:auto;min-height:0;flex-direction:column;gap:10px}form{min-height:48px}.map{height:clamp(292px,94vw,58vh);flex:none}section{display:block}#list{overflow:visible;padding:0 14px}#info{font-size:13px;padding:7px 4px}nav{min-height:50px;padding:0 12px;gap:5px}nav button{font-size:15px}h2{font-size:1.05rem}.focus:not(.wide) .map{display:none}.focus:not(.onmap) #showMap{display:block}.focus.onmap .map{display:flex}.wide .map{height:auto}.focus header{display:none}.focus main{padding-top:10px}.focus .map{height:clamp(280px,85vw,48vh)}.focus.wide .map{height:auto}.focus.onmap #info{display:none}button.row{padding:13px 0}input::placeholder{font-size:14px}.tools,#expand{bottom:6px}.tools{right:6px}#expand{left:6px}}
 @media(max-width:360px){body{padding:0 7px 8px}.stats{font-size:13px}.stats em{margin:0 3px}#submit{padding:0 11px}form{padding-left:7px}#list{padding:0 12px}}
 [hidden]{display:none!important}
+#views{display:flex;background:#e5eeef;gap:4px;padding:4px;width:fit-content;width:-moz-fit-content;border-radius:12px;margin-bottom:16px}
+#views a{flex:1 0 auto;text-decoration:none;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:550;color:#395a69;min-height:42px;line-height:1.3;border-radius:9px;padding:8px 24px}
+#views a[aria-current]{background:#096d66;color:white;box-shadow:0 1px 3px #102c3a1c}
+main{height:calc(100vh - 228px)}
+#compare{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,29%);gap:16px;align-items:start}
+.sheet,.notes{background:#fff;border:1px solid #d6e2e4;border-radius:16px;padding:24px;min-width:0}
+.notes{position:sticky;top:12px}
+.sheetHead,.keyline,#modes,.pHead,.gname,.tagHead{display:flex;align-items:center;gap:8px}
+.sheetHead{justify-content:space-between;flex-wrap:wrap}
+#chartTitle{font-size:1.36rem;white-space:nowrap}
+#modes{border-radius:10px;background:#eef3f3;padding:3px;gap:3px}
+#modes button{min-height:36px;border-radius:7px;font-size:14px;font-weight:550;padding:4px 13px}
+#modes button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #16354a26;color:#07665f}
+#explain,#foot{color:#516975;font-size:15px;line-height:1.65;margin:10px 0}
+#foot{margin-bottom:0;font-size:14px}
+.keyline{margin:16px 0 8px;font-size:14px;color:#526c7a}
+#unit{color:#173b4e;font-weight:600}
+.low{margin-left:auto}
+.keyline i{display:block;height:9px;border-radius:4px;width:110px;background:linear-gradient(90deg,#edf7f5,#86cfca,#248c90,#0b4857)}
+#cells{--left:clamp(106px,16vw,220px);--cg:5px;--gap:5px}
+#cells .cRow{display:grid;grid-template-columns:var(--left) repeat(7,minmax(0,1fr));gap:var(--cg);margin-top:var(--gap)}
+#cells .colRow{position:sticky;top:0;background:white;z-index:1;padding:4px 0;border-bottom:1px solid #e3eded}
+#cells.concepts{--left:clamp(108px,12vw,170px);--gap:4px}
+#cells button{min-width:0;display:flex;align-items:center;justify-content:center;flex-direction:column;font-size:16px;line-height:1.35}
+#cells .sq{border-radius:7px;min-height:68px;font-variant-numeric:tabular-nums;font-weight:630;gap:2px;font-size:clamp(16px,1.35vw,22px)}
+#cells .sq small{font-size:13px;color:inherit;font-weight:450}
+#cells.concepts .sq{min-height:46px;font-size:16px}
+#cells .zero{background:#f1f4f5;border-radius:6px;display:flex;justify-content:center;align-items:center;color:#83939a}
+#cells .axis{font-size:14px;font-weight:570;gap:6px;line-height:1.3;min-height:57px}
+#cells .rowTitle{flex-direction:row;justify-content:flex-start;font-weight:560;text-align:left;gap:8px;font-size:15px}
+#cells .tagHead{flex-direction:row;text-align:left;justify-content:space-between;font-weight:550;padding-right:10px}
+.tagHead small{color:#086b62;font-size:15px;font-weight:620}
+#cells .corner{color:#52717c;font-weight:500;display:flex;align-items:center;justify-content:flex-start;font-size:14px}
+.mark{display:inline-block;width:10px;height:10px;border-radius:50%;flex-shrink:0}
+#cells .narrow{display:none}
+#cells .sq:active,#cells .sq:focus-visible{outline:2px solid #b16b13;outline-offset:-2px}
+#cells button:active{filter:brightness(.9)}
+.notes h3{font-size:18px;margin:0 0 9px}
+.notes h3:not(:first-child){margin-top:24px}
+.gname,.sample,.related,.citation{display:flex;width:100%;text-align:left;line-height:1.5;padding:12px 0;border-bottom:1px solid #e6eeef}
+.gname small{margin-left:auto;white-space:nowrap}
+.sample,.related,.citation{flex-direction:column;gap:6px;overflow-wrap:anywhere}
+.sample b,.citation b,.related b,.pHead button{color:#0a6c64}
+.sample span{font-size:15px;color:#456271}
+#veil{position:fixed;inset:0;z-index:20;display:flex;justify-content:flex-end;background:rgba(10,35,48,.36)}
+#paperPane{width:min(510px,100%);height:100%;background:white;display:flex;flex-direction:column;box-shadow:-5px 0 24px #1235}
+.pHead{justify-content:space-between;min-height:65px;padding:9px 19px;border-bottom:1px solid #d9e3e4}
+.pHead b{flex:1}
+.pHead button{padding:0 10px;font-weight:600;background:#edf5f5;border-radius:8px}
+#contents{overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;flex:1;padding:20px 22px max(25px,env(safe-area-inset-bottom));line-height:1.65;overflow-wrap:anywhere}
+#contents h3{font-size:19px;line-height:1.48}
+#contents .summary{border-radius:10px;background:#eaf5f3;color:#11534f;margin:15px 0;padding:12px 14px;font-size:15px}
+#contents .citation span{font-weight:540}
+#contents .cta{font-size:14px;color:#0a6c64}
+#contents .detail{padding:0 0 12px}
+#contents .lead{margin-top:14px}
+.modalOpen{overflow:hidden}
+@media(hover:hover){#cells .sq:hover{outline:2px solid #0a4650;outline-offset:-2px}.gname:hover,.citation:hover,.related:hover,.sample:hover{background:#f4f9f8}}
+@media(max-width:1120px){#compare{grid-template-columns:1fr}.notes{position:static}#names{display:grid;grid-template-columns:repeat(2,1fr);column-gap:24px}}
+@media(max-width:820px){main{height:auto}#views{margin:0 0 10px;width:100%;gap:2px}#views a{padding:7px 3px;font-size:14px;flex:1 1 0;white-space:nowrap}.focus #views{margin-top:8px;margin-bottom:0}.sheet,.notes{padding:14px}.sheetHead{gap:5px}#chartTitle{font-size:1.13rem}#explain{font-size:14px}#modes button{padding:4px 10px}#cells{--left:104px;--cg:3px;--gap:4px}#cells.concepts{--left:107px}#cells .sq{min-height:56px}#cells .axis{font-size:13px}#cells .tagHead{font-size:14px;gap:2px;padding-right:4px}#cells .rowTitle{font-size:14px;gap:5px}.keyline{font-size:13px;margin:10px 0 4px}.keyline i{width:70px}#veil{align-items:flex-end}#paperPane{width:100%;height:auto;max-height:86vh;max-height:86dvh;border-radius:20px 20px 0 0;padding-bottom:env(safe-area-inset-bottom)}#contents{flex:0 1 auto;padding:15px 16px 26px}.pHead{padding:8px 14px;min-height:58px}#names{display:block}#foot{font-size:13px}.notes h3{font-size:17px}}
+@media(max-width:640px){#compare{margin:0 -5px;gap:10px}.sheet{padding:13px 7px}.sheetHead,#explain,.keyline,#foot{padding:0 5px}#cells{--left:62px;--cg:2px;--gap:3px}#cells.concepts{--left:87px;--gap:3px}#cells .narrow{display:block}#cells .full{display:none}#cells .rowTitle{font-size:13px;gap:3px}#cells .rowTitle .mark{width:6px;height:6px}#cells .corner{font-size:12px}#cells .sq,#cells.concepts .sq{font-size:clamp(12px,3.45vw,16px);font-weight:600;min-height:46px;border-radius:5px}#cells .sq small{display:none}#cells .axis{min-height:51px;gap:3px}#cells .axis .mark{width:8px;height:8px}#cells .axis .narrow{width:2.1em;word-break:break-all}#cells .tagHead{font-size:13px;line-height:1.3;gap:1px}#cells .tagHead small{font-size:12px}#cells .sq .sign{display:none}.keyline{gap:4px}#cells .colRow{padding:3px 0}.keyline i{width:57px}}
+@media(max-width:365px){#views a{font-size:13px}#chartTitle{font-size:16px}#modes button{font-size:13px;padding:3px 6px}#cells .tagHead{font-size:12px}#cells.concepts{--left:80px}#cells{--left:59px;--cg:1px}#cells .sq,#cells.concepts .sq{font-size:12px}#cells .axis{font-size:12px}#cells .rowTitle{font-size:12px}.keyline{font-size:12px}#cells .corner{font-size:11px}}
+@media(max-width:820px){
+ #views{position:sticky;top:0;z-index:4;box-shadow:0 -6px 0 #f5f8f8,0 4px 0 #f5f8f8}
+ #cells .colRow{top:53px}
+ #cells .corner{flex-direction:column;align-items:flex-start;justify-content:center;gap:3px}
+ #cells .corner small{font-size:11px;color:#07645f;font-weight:600}
+ .wide #views{display:none}
+}
+@media(min-width:821px){#cells .corner small{display:none}}
 </style></head><body>
 <header><div class="brand"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><g stroke="#96babb" stroke-width="1.5" fill="none"><path d="M9 17L30 8L38 28L19 39Z M9 17L38 28 M19 39L30 8"/></g><g fill="#116b69"><circle cx="9" cy="17" r="6"/><circle cx="38" cy="28" r="7"/></g><circle fill="#d07a34" cx="30" cy="8" r="5"/><circle fill="#397ab3" cx="19" cy="39" r="5"/></svg><div><h1>全球南方与国际法</h1><span>文献主题关联图　2006—2026</span></div></div><div class="stats"><b>56</b> 篇文献 <em></em><b>453</b> 对关联 <em></em><b>7</b> 个主题</div></header>
 <div id="fallback"><h2>文献目录</h2><p>当前预览未启用交互功能。请在浏览器中打开网页，或直接浏览下方目录。</p><details><summary>[1] Jen Iris Allan、Peter Dauvergne · 2013<br>The Global South in environmental negotiations: The politics of coalitions in REDD+</summary><p>Third World Quarterly</p><p>从森林资源、专家权威和外交能力解释 REDD+ 谈判中结盟与单独行动的选择，并呈现补偿对象之争。</p></details><details><summary>[2] Antony Anghie · 2023<br>Rethinking international law: A TWAIL retrospective</summary><p>European Journal of International Law</p><p>回溯第三世界国际法方法的研究议程，把帝国史、人权、种族与赔偿联系起来，讨论批判如何服务更广泛的正义诉求。</p></details><details><summary>[3] Upendra Baxi · 2006<br>What may the ‘Third World’ expect from international law?</summary><p>Third World Quarterly</p><p>拆分“第三世界”的多重主体及其对国际法的不同期待，把少数群体与被忽略者纳入讨论。</p></details><details><summary>[4] Arnulf Becker Lorca · 2023<br>Contesting global justice from the South: Redistribution in the international order</summary><p>International Affairs</p><p>从资源主权到病毒样本与疫苗利益分享，呈现南方如何以主权和集体谈判提出再分配要求。</p></details><details><summary>[5] Tobias Berger · 2021<br>The ‘Global South’ as a relational category – global hierarchies in the production of law and legal pluralism</summary><p>Third World Quarterly</p><p>以孟加拉国农村法律改革中的翻译劳动为例，解释跨国规则如何经基层人员重塑，以及这些贡献如何在知识生产中被遮蔽。</p></details><details><summary>[6] B. S. Chimni · 2018<br>Customary international law: A Third World perspective</summary><p>American Journal of International Law</p><p>批评既有实践取样偏向强国，主张将承受规则影响的一方也纳入特别受影响者，并重估共同法律确信和联大决议。</p></details><details><summary>[7] B. S. Chimni · 2022<br>The international law of jurisdiction: A TWAIL perspective</summary><p>Leiden Journal of International Law</p><p>从领土、主权和资本扩张的历史关联解释域外管辖，提出使受显著影响群体表达意见的制度构想。</p></details><details><summary>[8] Endalew Lijalem Enyew · 2022<br>Sailing with TWAIL: A historical inquiry into Third World perspectives on the law of the sea</summary><p>Chinese Journal of International Law</p><p>从专属经济区、群岛国制度和人类共同继承财产原则追溯南方对海洋空间划分的介入，指出协商程序也限制多数优势。</p></details><details><summary>[9] Luis Eslava · 2026<br>The making of the global economy: International law and the Global South</summary><p>Leiden Journal of International Law</p><p>追踪殖民时期以来国际法与发展技术的共同演化，指出增长指标和治理标准如何压缩后殖民国家提出结构改革的空间。</p></details><details><summary>[10] Luis Eslava、George Hill · 2026<br>Global South cities: Borderline international legal personality, financialised local governance and urban resistance</summary><p>International Journal of Law in Context</p><p>以南方城市参与国际网络和借贷的双重处境，揭示信用评价与偿债压力如何改变地方政策优先次序，并提出债务正义问题。</p></details><details><summary>[11] George Rodrigo Bandeira Galindo、César Yip · 2017<br>Customary international law and the Third World: Do not step on the grass</summary><p>Chinese Journal of International Law</p><p>从亚非法协专家与国际法委员会的讨论切入，指出技术和资源不均会影响国家实践的可见性，持续反对机制也难消除参与落差。</p></details><details><summary>[12] Christoph Harig、Nicole Jenne · 2022<br>Whose rules? Whose power? The Global South and the possibility to shape international peacekeeping norms through leadership appointments</summary><p>Review of International Studies</p><p>比较印度、卢旺达和巴西籍维和指挥官，发现任职者可能传递本国偏好、与秘书处偏好重合，或偏离本国政策。</p></details><details><summary>[13] Vineet Hegde、Jan Wouters · 2021<br>Special and differential treatment under the World Trade Organization: A legal typology</summary><p>Journal of International Economic Law</p><p>区分政治承诺、行为义务和结果义务。按作者所用样本和分类，47 项条款即约 21% 要求发达成员给予差别待遇。</p></details><details><summary>[14] Parul Kumar · 2024<br>Striving Towards ‘The Good Life’: What Environmental Litigation in India Can Tell Us About Climate Litigation in the Global South</summary><p>Transnational Environmental Law</p><p>分析印度 Vedanta 铜冶炼厂案，将地方污染、健康、企业责任和发展压力放到同一裁判语境，讨论其对南方气候诉讼的启发。</p></details><details><summary>[15] Lara Merling、Timon Forster · 2024<br>Climate policy at the International Monetary Fund: No voice for the vulnerable?</summary><p>Global Policy</p><p>按作者观察期，57 个气候脆弱成员约占基金组织成员的 30%，票权合计为 5.6%。再以执董席位分析代表程度。</p></details><details><summary>[16] Sarah I. Mirza · 2018<br>Global South Empowerment or Business as Usual: The Challenges Presented by the New Development Bank’s and the Asian Infrastructure Investment Bank’s Accountability Mechanisms</summary><p>California Law Review</p><p>从开发银行借款方的话语权转向项目受影响社区，追问新开发银行和亚投行的问责与申诉渠道能否提供救济。</p></details><details><summary>[17] Fabio C. Morosini、Ely Caetano Xavier Junior · 2025<br>A new analytical matrix for understanding international investment law agreements in the Global South</summary><p>Journal of International Dispute Settlement</p><p>以接受、改革、退出等不同参与策略比较南方国家对投资协定的反应，揭示资本需求、对外投资和东道国规制目标的组合差异。</p></details><details><summary>[19] Kevin Parthenay、Carina C. de Oliveira、Ana Flávia Barros-Platiau · 2026<br>The core Latin American members (CLAM) in BBNJ negotiations: A case of rule-making influence from the South on the ocean regime</summary><p>Marine Policy</p><p>重建拉美核心成员小组在 BBNJ 谈判中的协调工作，追踪其在共同继承财产和差别安排上的提案与跨集团斡旋。</p></details><details><summary>[20] Rebecca Ray、Kevin P. Gallagher、Zheng Zhai、Marina Zucker-Marques、Yan Liang · 2026<br>Chinese Development Finance and Debt Crises in the Global South</summary><p>Global Policy</p><p>从偿债恢复、可借款空间和资金净流量分析融资困境，讨论再融资、新贷款与多边减债的组合。</p></details><details><summary>[21] John Reynolds、Sujith Xavier · 2016<br>‘The Dark Corners of the World’: TWAIL and international criminal justice</summary><p>Journal of International Criminal Justice</p><p>从全球南方的自决经验检视国际刑事司法，区分选择性执法与刑事化范围的结构偏向，提出正视本土正义和赔偿诉求。</p></details><details><summary>[22] Margot E. Salomon · 2013<br>From NIEO to now and the unfinishable story of economic justice</summary><p>International &amp; Comparative Law Quarterly</p><p>回顾自然资源永久主权、国际经济新秩序与发展权，追问相关法律主张为何未充分改变贫困人口的物质处境。</p></details><details><summary>[23] Shivangi Seth · 2025<br>Global South states and transitional justice: Beyond politicization</summary><p>International Journal of Transitional Justice</p><p>比较塞拉利昂与哥伦比亚，指出国家可以推动、协助或保护转型正义安排，单从政治化解读会遗漏国家与非国家主体的合作。</p></details><details><summary>[24] Joana Setzer、Lisa Benjamin · 2020<br>Climate litigation in the Global South: Constraints and innovations</summary><p>Transnational Environmental Law</p><p>从诉讼资源、程序和执行障碍解释南方气候诉讼的创新，讨论人权论证及诉讼协调分散治理机构的作用。</p></details><details><summary>[25] Lucas Eduardo F. A. Spadano · 2008<br>Cross-agreement retaliation in the WTO dispute settlement system: An important enforcement mechanism for developing countries?</summary><p>World Trade Review</p><p>考察世贸争端中跨协定中止减让的合法性和可用性，指出较大经济体可能更有能力形成履约压力。</p></details><details><summary>[26] Afton Titus · 2024<br>The role of the United Nations in ensuring equitable tax policies for developing countries</summary><p>Journal of International Economic Law</p><p>讨论将国际税收协商移至联合国框架的意义，并提出提供口译、提前发布译文和改善技术磋商参与条件。</p></details><details><summary>[27] Richard Tur de la Concepción · 2024<br>Negotiating fair and equitable sharing of benefits in the BBNJ agreement: Role of the Group of 77 and China</summary><p>Marine Policy</p><p>追踪七十七国集团和中国推动海洋遗传资源惠益分享的谈判，把联合立场落实到批次标识、信息交换和委员会安排。</p></details><details><summary>[28] Clara Weinhardt、Till Schöfer · 2022<br>Differential treatment for developing countries in the WTO: The unmaking of the North–South distinction in a multipolar world</summary><p>Third World Quarterly</p><p>区分毕业、个别化与碎片化，发现其研究期内部分新增待遇集中于最不发达成员，其他发展中成员即使未改变身份也可能被排除。</p></details><details><summary>[29] 陈安、杨帆 · 2014<br>南南联合自强：年届“知命”，路在何方——国际经济秩序破旧立新的中国之声</summary><p>国际经济法学刊</p><p>以七十七国集团五十年为线索，对照贸易优惠与南南金融合作，分析另建合作平台如何增加改革既有制度的谈判筹码。</p></details><details><summary>[30] 陈小鼎、朱源 · 2025<br>“全球南方”赋能联合国改革：基础、路径与前景</summary><p>太平洋学报</p><p>从组织能力和政治意愿出发，考察议题联盟、规则倡议、公共产品供给及渐进式改革如何支持联合国改革。</p></details><details><summary>[31] 陈一一 · 2025<br>“全球南方”参与联合国安理会改革的成效与前景</summary><p>现代国际关系</p><p>区分安理会议程、工作方法和席位改革，指出南方内部关于新增常任席位及其分配存在竞争。</p></details><details><summary>[32] 崔野 · 2026<br>全球海洋治理中全球南方的兴起</summary><p>现代国际关系</p><p>沿涉海立法、区域机制和自主议程追踪南方参与，说明多个机制并存既增加参与渠道，也分散有限的人力和谈判资源。</p></details><details><summary>[33] 冯凯、王钊、李荣林 · 2025<br>中国对外援助与“全球南方”主权债务变化：理论分析与经验证据</summary><p>世界经济</p><p>对 98 个南方国家 2000—2019 年面板的研究报告中国援助规模与主权债务变化呈倒 U 型关系，转折点受财政偏好和治理能力影响。</p></details><details><summary>[34] 苟海波 · 2026<br>气候损害责任规则之争：识别方法的选择及对治理路径的影响</summary><p>太平洋学报</p><p>围绕一般国家责任规则与气候条约的关系，主张条约已构成预防和应对的特别责任安排，并质疑扩大索赔的治理后果。</p></details><details><summary>[36] 郭楚晗 · 2026<br>气候法律动员如何增强制度适应韧性？——全球南方推动三项咨询意见及联大决议的比较分析</summary><p>边界与海洋研究</p><p>比较三项气候咨询意见与联大投票，解释小岛屿国家怎样运用论坛转移和联盟经纪，区分澄清原则的联盟与承担实施成本的联盟。</p></details><details><summary>[37] 何志鹏 · 2024<br>中国、国际法与发展中国家</summary><p>中国社会科学院大学学报</p><p>区分提高中国运用国际法的能力与建构发展中国家国际法两项任务，要求把共同主张落实到具体制度和争议。</p></details><details><summary>[38] 洪家宸 · 2026<br>重思“加罗林号”案：第三世界视野下的自卫权</summary><p>当代法学</p><p>从受侵入一方重读“加罗林号”案，质疑将争议先例用于扩张自卫权，提醒研究者检视少有行动国家的反对意见。</p></details><details><summary>[39] 黄梅波、成超超 · 2026<br>“标准鸿沟”的根源与“全球南方”的制度性突围</summary><p>国际贸易</p><p>解释先行技术优势如何通过制度锁定转为标准主导权，考察新兴经济体在优势领域及南南标准合作中的突破。</p></details><details><summary>[40] 黄志雄、何亦捷 · 2026<br>网络空间规则博弈视域下的《联合国打击网络犯罪公约》：超越与妥协</summary><p>厦门大学学报（哲学社会科学版）</p><p>以联合国打击网络犯罪公约为例，讨论新兴国家发起议程和全球南方合作，并梳理范围与价值取向上的妥协。</p></details><details><summary>[41] 金永明、张景惠 · 2025<br>论“特别受影响国家理论”的意涵与适用</summary><p>武大国际法评论</p><p>针对南北双方对特别受影响国家的不同理解，主张在评价实践一般性时顾及受影响利益，并保留法律确信的独立审查。</p></details><details><summary>[42] 李东琪 · 2023<br>全球南方的源流辨析</summary><p>国际政治研究</p><p>追踪非殖民化、冷战和全球化中的成员范围与角色变化，以议价能力、战略自主和多中心格局辨认南方的浮现。</p></details><details><summary>[43] 李洪峰 · 2011<br>论国际法第三世界方法的批判性——以认识论和方法论为视角</summary><p>社会科学家</p><p>从认识论与方法论区分对欧洲中心叙事的批判和对更公正国际法的建构，梳理怀疑解释的方法。</p></details><details><summary>[47] 罗天宇、李夷 · 2026<br>从“规则准入”到“规则形塑”：全球南方语境下中国在亚非法协的角色跃迁研究</summary><p>太平洋学报</p><p>梳理中国在亚非法协从争取例外、提出议程到供给制度方案的转变，说明法律协商、能力建设与组织联结的作用。</p></details><details><summary>[48] 彭德雷、周围欢、屠新泉 · 2020<br>多边贸易体制下中国发展中国家地位问题研究——基于历史、现实与规范的多维考察</summary><p>太平洋学报</p><p>从入世谈判和承诺解释中国发展中国家地位的身份及契约双重属性，区分身份主张和承诺中的具体灵活性。</p></details><details><summary>[50] 沈新渊 · 2026<br>“全球南方”崛起背景下国际调解院的功能与挑战</summary><p>法治论坛</p><p>比较国家间、投资与商事争议中的调解需求，讨论自愿、低对抗程序的价值，并指出人员、资金和推广条件限制其可用性。</p></details><details><summary>[53] 田德荣、戴长征 · 2026<br>“全球南方”的国际秩序自觉与多极国际秩序构建</summary><p>东北亚论坛</p><p>以秩序认同强度和改革深度区分多极秩序方案，认为南方国家的参与进度不同，仍可能共同推动平等有序的多极化。</p></details><details><summary>[54] 吴昊昙 · 2026<br>全球南方与全球人权治理的创新性探索</summary><p>拉丁美洲研究</p><p>将发展权与个体和集体权利的平衡放在主权框架中，并比较区域人权法律体系与机构的不同安排。</p></details><details><summary>[56] 徐秀军、于春泉 · 2026<br>全球南方的发展权与共同现代化的实现路径</summary><p>拉丁美洲研究</p><p>区分个人参与并享有发展成果、国家与人民共同发展的条件，进而以共同现代化讨论发展权实现。</p></details><details><summary>[57] 阎德学、赵书浩 · 2026<br>气候治理变革期全球南方国家的战略选择</summary><p>国际问题研究</p><p>考察南方如何把法理倡议同融资、绿色技术和能源转型结合，既讨论责任主张的作用，也注意合作信任与因果证明的约束。</p></details><details><summary>[58] 杨慧 · 2024<br>“全球南方”的兴起、分化与中国的选择</summary><p>外交评论（外交学院学报）</p><p>把整体兴起解释为若干国家自主选择的累积，说明同一结构位置可以伴随技术差距、脆弱性差异与领导权竞争。</p></details><details><summary>[59] 曾维燊 · 2024<br>全球南方：国际关系研究的新视角和新工具</summary><p>国际政治研究</p><p>从关系、结构和运动三个层面使用南方概念，使研究者能分别考察权力位置、知识生产和改变秩序的行动。</p></details><details><summary>[60] 张涵鑫 · 2026<br>超越零和博弈：国际调解院国家间调解机制的制度创新与价值贡献</summary><p>国际论坛</p><p>从和解协议的形式、秘书长认证与内容可分割性解释国家如何在自治和法律确定性之间取舍。</p></details><details><summary>[61] 张乃根 · 2025<br>“全球南方”与国际法：含义、问题及展望</summary><p>国际法研究</p><p>比对条约、联大决议与政策话语，区分作者写作时已有规范用例的“南方”和承载应然主张的“全球南方”。</p></details><details><summary>[62] 张庆麟 · 2020<br>论晚近南北国家在国际投资法重大议题上的不同进路</summary><p>现代法学</p><p>对照南北国家在投资准入、待遇、间接征收和争端解决上的选择，指出保护投资与保留规制空间之间有多处不同取舍。</p></details><details><summary>[63] 张晏瑲 · 2026<br>论“全球南方”在国际条约谈判中的集体行动逻辑</summary><p>探索与争鸣</p><p>比较海洋法公约与渔业补贴谈判，将数量优势、灵活协商、议程设置和能力建设串联起来，区别整体秩序诉求与具体条款诉求。</p></details><details><summary>[64] 张尊月、陈兆源 · 2026<br>区域贸易协定中的劳工条款：全球南方的创新实践</summary><p>国际经贸探索</p><p>从拉美、非洲协定中的性别章节和特定群体安排归纳南方劳动规则创新，指出协商型条款可能仍处软法阶段。</p></details><details><summary>[66] 周桂银 · 2024<br>全球南方崛起与全球治理体系变革：以国际规则和制度为例</summary><p>国际观察</p><p>把平等权与发展权的规范倡议同全球及区域机制的创设并列考察，区分原则传播和制度建设两类贡献。</p></details></div>
+<div id="views" hidden aria-label="切换图表">
+<a href="#network" data-view="network">文献图谱</a><a href="#matrix" data-view="matrix">主题关联矩阵</a><a href="#concepts" data-view="concepts">高频概念分布</a>
+</div>
+<div id="compare" hidden>
+<div class="sheet">
+<div class="sheetHead"><h2 id="chartTitle"></h2><div id="modes"></div></div>
+<p id="explain"></p>
+<div class="keyline"><span id="unit"></span><span class="low">低</span><i></i><span>高</span></div>
+<div id="cells"></div>
+<p id="foot"></p>
+</div>
+<div class="notes">
+<h3>七个主题群</h3><div id="names"></div>
+<h3>对照阅读</h3><div id="examples"></div>
+</div>
+</div>
+<div hidden id="veil"><div id="paperPane" role="dialog" aria-modal="true" aria-labelledby="paneLabel">
+<div class="pHead"><button type="button" id="pop">返回</button><b id="paneLabel"></b><button type="button" id="closePane">关闭</button></div>
+<div id="contents"></div></div></div>
 <main hidden id="app">
 <form action="#" role="search" id="form"><label for="q"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg></label><input id="q" type="search" placeholder="作者、题名、概念、年份或编号" enterkeyhint="search" aria-label="搜索文献" autocomplete="off"><button id="clear" type="button" hidden aria-label="清除搜索">×</button><button id="submit">搜索</button></form>
 <div class="map" id="map">
@@ -164,7 +253,159 @@ q.oninput=function(){search(false)};q.onchange=function(){if(q.value.trim()!==(s
 $('form').onsubmit=function(e){e.preventDefault();search(true)};
 $('clear').onclick=home;$('reset').onclick=home;$('back').onclick=back;$('showMap').onclick=function(){body.classList.add('onmap');fit();window.scrollTo(0,0)};
 window.addEventListener('resize',draw);if(window.ResizeObserver)new ResizeObserver(draw).observe(net);
-document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(body.classList.contains('wide'))wide(false);else back()}});
-$('app').hidden=false;home();$('fallback').hidden=true;
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(!$('veil').hidden)return previous();if(currentView!=='network')return;if(body.classList.contains('wide'))wide(false);else back()}});
+var groups=[1,2,3,4,5,6,7],shorts=['','规范执行','条约谈判','第三世界','南北关系','发展融资','发展权','习惯法'];
+var medium=['','规范执行','条约谈判','第三世界国际法方法','南北关系','发展融资','发展权','习惯国际法'];
+var tags={},parts={},pairs={},currentView='',percent={matrix:true,concepts:false},trail=[],opener;
+function pairKey(g,h){return Math.min(g,h)+'-'+Math.max(g,h)}
+groups.forEach(function(g){
+ parts[g]=A.filter(function(p){return p.g===g});
+ groups.forEach(function(h){pairs[pairKey(g,h)]=[]})
+});
+A.forEach(function(p){p.tags.forEach(function(t){(tags[t]||(tags[t]=[])).push(p)})});
+links.forEach(function(e){pairs[pairKey(e.p.g,e.r.g)].push(e)});
+Object.keys(pairs).forEach(function(k){pairs[k].sort(function(a,b){return b.n-a.n||a.p.i-b.p.i||a.r.i-b.r.i})});
+var terms=Object.keys(tags).filter(function(t){return tags[t].length>=6}).sort(function(a,b){return tags[b].length-tags[a].length||(a<b?-1:1)});
+function denom(g,h){var n=parts[g].length;return g===h?n*(n-1)/2:n*parts[h].length}
+function pct(n,d){return (100*n/d).toFixed(1).replace(/\.0$/,'')}
+function dot(b,g){var mark=el('i',b,'','mark');mark.style.background=C[g]}
+function colors(x){
+ var a=[[227,244,241],[173,226,218],[106,196,192],[51,157,157],[21,118,124],[10,70,86]],p=Math.min(5,Math.sqrt(x)*5),v=Math.floor(p);
+ var rgb=a[v].map(function(c,i){return Math.round(c+(a[Math.min(5,v+1)][i]-c)*(p-v))});
+ return ['rgb('+rgb.join(',')+')',rgb[1]<141?'white':'#0b3342']
+}
+function axis(r,g,cls){
+ var b=btn(r,'',function(){pane('group',g)},cls);b.setAttribute('aria-label',G[g]+'，'+parts[g].length+' 篇');dot(b,g);
+ el('span',b,cls==='axis'?medium[g]:G[g],'full');el('span',b,shorts[g],'narrow')
+}
+function buttonCell(row,n,d,max,label,onClick){
+ var isPct=percent[currentView],num=isPct?pct(n,d):n,unit=isPct?'%':currentView==='matrix'?' 对':' 篇';
+ if(!n){var z=el('span',row,'·','zero');z.setAttribute('aria-label',label+'，0 篇');return}
+ var b=btn(row,'',onClick,'sq'),color=colors(isPct?n/d:n/max);
+ b.style.backgroundColor=color[0];b.style.color=color[1];b.setAttribute('aria-label',label+'，'+num+unit);
+ var line=el('span',b,String(num));if(isPct)el('span',line,'%','sign');
+ if(currentView==='matrix')el('small',b,isPct?n+' / '+d:pct(n,d)+'%')
+}
+function refreshGrid(){
+ var isM=currentView==='matrix',rate=percent[currentView],cells=$('cells'),modes=$('modes');
+ cells.textContent='';cells.className=currentView;modes.textContent='';
+ (isM?['关联比例','论文对数']:['篇数','群内占比']).forEach(function(t,i){
+  var use=isM?i===0:i===1;
+  var b=btn(modes,t,function(){percent[currentView]=use;refreshGrid();modes.children[i].focus({preventScroll:true})});
+  b.setAttribute('aria-pressed',String(rate===use))
+ });
+ $('chartTitle').textContent=isM?'主题间关联矩阵':'高频概念分布';
+ $('explain').textContent=isM?'横纵轴均为相同的七个主题群。点选格子，查看两组论文的配对数、关联比例和共享概念。':'横轴为主题群，纵轴为至少 6 篇论文涉及的概念。点选格子看对应论文，点概念名看全部相关论文。';
+ $('unit').textContent=isM?(rate?'关联比例（%）':'关联论文对数（对）'):(rate?'群内占比（%）':'涉及该概念的论文（篇）');
+ $('foot').textContent=isM?'两篇论文共享至少一个概念就算一对。关联比例为关联对数除以可能配对数。对角线表示群内关联，每对只计一次。':'群内占比以该群论文总数为分母。左侧合计为涉及该概念的论文总篇数，浅灰色圆点表示 0 篇。';
+ var r=el('div',cells,'','cRow colRow');var corner=el('span',r,isM?'主题群':'概念 / 总篇数','corner');el('small',corner,rate?(isM?'关联率 %':'群内占比 %'):(isM?'对数':'篇数'));groups.forEach(function(g){axis(r,g,'axis')});
+ if(isM){
+  var max=Math.max.apply(null,Object.keys(pairs).map(function(k){return pairs[k].length}));
+  groups.forEach(function(g){
+   var row=el('div',cells,'','cRow');axis(row,g,'rowTitle');
+   groups.forEach(function(h){var n=pairs[pairKey(g,h)].length,d=denom(g,h);
+    buttonCell(row,n,d,max,G[g]+'与'+G[h],function(){pane('pairs',g,h)});
+    row.lastChild.dataset.pair=g+'-'+h
+   })
+  })
+ }else{
+  var top=0;terms.forEach(function(t){groups.forEach(function(g){top=Math.max(top,subset(t,g).length)})});
+  terms.forEach(function(t){
+   var row=el('div',cells,'','cRow'),b=btn(row,'',function(){pane('tag',t)},'tagHead');el('span',b,t);el('small',b,String(tags[t].length));b.dataset.term=t;
+   groups.forEach(function(g){
+    var n=subset(t,g).length,d=parts[g].length;
+    buttonCell(row,n,d,top,G[g]+' · '+t,function(){pane('cell',t,g)});
+    row.lastChild.dataset.cell=t+'-'+g
+   })
+  })
+ }
+ var ex=$('examples');ex.textContent='';
+ function sample(head,body,fn){var b=btn(ex,'',fn,'sample');el('b',b,head);el('span',b,body)}
+ if(isM){
+  sample('跨群关联比例最高 · 37.5%','第三世界国际法方法与习惯国际法的形成，32 种配对中有 12 对共享概念。',function(){pane('pairs',3,7)});
+  sample('跨群关联对数最多 · 33 对','规范执行与条约谈判共有 117 种配对，其中 33 对共享概念，约占 28.2%。',function(){pane('pairs',1,2)})
+ }else{
+  sample('代表性 · 11 篇','分布在 6 个主题群。习惯国际法群有 2 篇涉及代表性，占该群的一半。',function(){pane('tag','代表性')});
+  sample('规则塑造 · 11 篇','分布在 4 个主题群，其中 6 篇集中在条约谈判与规则塑造群。',function(){pane('tag','规则塑造')})
+ }
+}
+function subset(t,g){return tags[t].filter(function(p){return p.g===g})}
+function pane(type,a,b){
+ if(!trail.length)opener=document.activeElement;
+ else trail[trail.length-1].pos=$('contents').scrollTop;
+ var view={type:type,a:a,b:b,pos:0};trail.push(view);showPane(view)
+}
+function closePane(){
+ if($('veil').hidden)return;
+ $('veil').hidden=true;body.classList.remove('modalOpen');trail=[];
+ if(opener&&document.contains(opener))opener.focus({preventScroll:true})
+}
+function previous(){if(trail.length<2)return closePane();trail.pop();showPane(trail[trail.length-1])}
+function showPane(rec){
+ var a=rec.a,b=rec.b,type=rec.type,box=$('contents');
+ $('veil').hidden=false;body.classList.add('modalOpen');$('pop').hidden=trail.length<=1;box.textContent='';
+ function heading(caption,desc,summary){
+  $('paneLabel').textContent=caption;el('h3',box,desc);if(summary)el('p',box,summary,'summary')
+ }
+ function citation(p){
+  var r=btn(box,'',function(){pane('paper',p)},'citation');
+  el('b',r,'['+p.i+'] '+p.name+' · '+p.y);el('span',r,p.t);el('small',r,p.j+' · '+G[p.g])
+ }
+ function detail(p){
+  var r=el('article',box,'','detail');
+  el('b',r,'['+p.i+'] '+G[p.g]).style.color=C[p.g];
+  el('h3',r,p.t);el('small',r,p.a);el('small',r,p.j+' · '+p.y);el('p',r,p.b);
+  p.tags.forEach(function(t){btn(r,t,function(){pane('tag',t)},'tag')});
+  btn(r,'在文献图谱中查看',function(){closePane();switchView('network');choose(p)},'cta')
+ }
+ if(type==='pairs'){
+  var arr=pairs[pairKey(a,b)],n=arr.length,d=denom(a,b),x=parts[a].length,y=parts[b].length;
+  heading('关联论文 · '+n+' 对',a===b?G[a]+' · 群内':G[a]+' × '+G[b],(a===b?x+' 篇群内论文':x+' 篇与 '+y+' 篇论文')+'共有 '+d+' 种配对，'+n+' 对共享概念，关联比例为 '+pct(n,d)+'%。');
+  arr.forEach(function(e){
+   var p=e.p.g===a?e.p:e.r,r=e.p===p?e.r:e.p;
+   var u=btn(box,'',function(){pane('two',p,r)},'related');
+   el('b',u,'['+p.i+'] '+p.name+'　×　['+r.i+'] '+r.name);
+   el('span',u,'共享 '+e.n+' 个概念');el('small',u,common(p,r).join('、'))
+  })
+ }else if(type==='two'){
+  $('paneLabel').textContent='论文对照';el('div',box,'共享概念　'+common(a,b).join('、'),'lead');detail(a);detail(b)
+ }else if(type==='paper'){
+  $('paneLabel').textContent='文献 ['+a.i+']';detail(a)
+ }else if(type==='group'){
+  heading('主题群 · '+parts[a].length+' 篇',G[a]);parts[a].forEach(citation)
+ }else if(type==='cell'){
+  var sub=subset(a,b);heading(a+' · '+sub.length+' 篇',G[b],parts[b].length+' 篇论文中有 '+sub.length+' 篇涉及“'+a+'”，占 '+pct(sub.length,parts[b].length)+'%。');sub.forEach(citation)
+ }else if(type==='tag'){
+  var tgs=groups.filter(function(g){return subset(a,g).length>0});
+  heading('概念 · '+tags[a].length+' 篇',a,'涉及 '+tgs.length+' 个主题群。');
+  tgs.forEach(function(g){var ps=subset(a,g);el('div',box,G[g]+' · '+ps.length+' 篇','lead');ps.forEach(citation)})
+ }
+ box.scrollTop=rec.pos;$('closePane').focus({preventScroll:true})
+}
+function switchView(k){
+ if(['matrix','concepts','network'].indexOf(k)===-1)k='network';
+ var changed=currentView!==k;closePane();currentView=k;
+ var map=k==='network';
+ $('app').hidden=!map;$('compare').hidden=map;
+ Array.prototype.forEach.call($('views').children,function(a){if(a.dataset.view===k)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ if(map){if(changed)home();draw()}else{wide(false);body.classList.remove('focus','onmap');refreshGrid()}
+ if(location.hash!=='#'+k&&(k!=='network'||location.hash)){
+  try{window.history.replaceState(null,'','#'+k)}catch(e){}
+ }
+ window.scrollTo(0,0)
+}
+function initCharts(){
+ groups.forEach(function(g){
+  var u=btn($('names'),'',function(){pane('group',g)},'gname');dot(u,g);el('span',u,G[g]);el('small',u,parts[g].length+' 篇')
+ });
+ $('closePane').onclick=closePane;$('pop').onclick=previous;
+ $('veil').onclick=function(e){if(e.target===$('veil'))closePane()};
+ Array.prototype.forEach.call($('views').children,function(a){a.onclick=function(e){e.preventDefault();switchView(a.dataset.view)}});
+ $('views').hidden=false;
+ window.addEventListener('hashchange',function(){switchView(location.hash.slice(1))});
+ switchView(location.hash.slice(1))
+}
+
+$('app').hidden=false;home();$('fallback').hidden=true;initCharts();
 })();
 </script></body></html>
